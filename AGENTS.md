@@ -1,6 +1,6 @@
 # AGENTS.md
 
-- LEARNINGS: `.enggflo/learning.md` · append: `/enggflo-init "<mistake>"`
+- LEARNINGS: local learnings log (not tracked)
 
 ## Project
 
@@ -19,7 +19,7 @@
 - `pnpm preview` — serve `dist/` · unverified (not run)
 - `pnpm format:check` — Prettier check (`pnpm format` rewrites; config `.prettierrc.json`, `.prettierignore`)
 - `pnpm test` — Vitest suite (`tests/*.test.js`, jsdom) · verified 2026-11-08 (38 passed)
-- `pnpm run deploy` — `pnpm build && wrangler deploy` → Cloudflare Worker (static assets from `dist/`) at https://sg-vanilla-component.engg.app; needs `wrangler` v4 (devDependency) + env `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (names only) <!-- enggflo -->
+- `pnpm run deploy` — `pnpm build && wrangler deploy` → Cloudflare Worker (static assets from `dist/`) at https://sg-vanilla-component.engg.app; needs `wrangler` v4 (devDependency) + env `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (names only)
 
 ## Task routing
 
@@ -30,9 +30,9 @@
 | page add/remove | `vite.config.js` `rollupOptions.input`, § Rules | `pnpm build` (unverified) |
 | footer / legal pages (`src/shared/footer.js`, `src/shared/legal-page.js`) | `tests/footer.test.js`, `tests/pages.test.js` | `pnpm test` |
 | deploy | § Commands `pnpm run deploy` | unverified (side effect) |
-| human docs | `readme.md` (human-facing; enggflo edits facts only) | none |
+| human docs | `readme.md` (human-facing; edit facts only) | none |
 
-- SKILLS/AGENTS/COMMANDS: none generated (`.enggflo/` holds learning + brain only)
+- SKILLS/AGENTS/COMMANDS: none generated (local state holds learning + brain only)
 
 ## Rules
 
@@ -40,8 +40,8 @@
 - Fonts self-hosted only (`@fontsource-variable/manrope`, bundled by Vite); NEVER a font CDN. Every page script calls `mountTheme()` (`src/shared/theme.js`); every page has skip link → `<header>` → `<main id="main">` with one `h1` (`tests/pages.test.js`).
 - Pages: `src/index.html` → `src/main.js` (`#app`), `src/result/` (`#sgvc-result`), `src/about/` (`#sgvc-about`), plain-HTML `src/accessibility/`, `src/privacy/`, `src/terms/` (→ `src/shared/legal-page.js`); each listed in `vite.config.js` `rollupOptions.input`.
 - Footer: `src/shared/footer.js:72` `mountFooter()`, called by every page script; links Home · Accessibility · Privacy · Terms + one GitHub icon link to the repo (`REPO_URL`, `src/shared/footer.js:4`).
-- Hosting: Cloudflare Worker only (`wrangler.jsonc`, custom domain `sg-vanilla-component.engg.app`, `workers_dev: false`). Vercel · Netlify · Railway · Cloudflare Pages · engg.me = retired; NEVER reintroduce config for them. <!-- enggflo -->
-- Docs: `design.md` (architecture) · `conventions.md` (implicit style). <!-- enggflo -->
+- Hosting: Cloudflare Worker only (`wrangler.jsonc`, custom domain `sg-vanilla-component.engg.app`, `workers_dev: false`). Vercel · Netlify · Railway · Cloudflare Pages · engg.me = retired; NEVER reintroduce config for them.
+- Docs: `design.md` (architecture) · `conventions.md` (implicit style).
 
 ## Architecture
 
@@ -59,7 +59,7 @@
 | static assets | `src/public/` → `dist/` |
 | tests | `tests/*.test.js` |
 | build / test / deploy config | `vite.config.js`, `vitest.config.js`, `wrangler.jsonc` |
-| enggflo local state | `.enggflo/` (gitignored, `.gitignore:31`) |
+| local tooling state | untracked, git-excluded locally |
 
 ## Test profile
 
@@ -77,13 +77,12 @@
 - `vite.config.js` `rollupOptions.input` — a page missing here is not emitted to `dist/`
 - `wrangler.jsonc` `assets.not_found_handling: "none"` — no 404 page is built
 - `src/shared/footer.js:4` — `REPO_URL` hardcoded to `sg208/sg-vanilla-component`
-- `.gitignore:31` — `.enggflo/` ignored; `.enggflo/brain.md` expected committed → NEEDS_DECISION (see `.enggflo/brain.md` Open threads)
 
 ## License
 
 - MIT · `LICENSE` · `package.json` `license`
 
-## References <!-- enggflo -->
+## References
 
 - vite — https://vite.dev/llms.txt (llms.txt)
 - vitest — https://vitest.dev/llms.txt (llms.txt)

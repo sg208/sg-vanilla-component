@@ -28,6 +28,5 @@ dist-ssr
 .taste-skill/
 
 # local agent tooling (never published)
-.enggflo/
 .impeccable/
 .rtk/
